@@ -204,6 +204,10 @@ mod tests {
                 0xffffff,
                 &t,
             ))
+            .child(
+                crate::switch("sample-blocky-switch", true, &t)
+                    .a11y_name(tr("Update registry mods automatically")),
+            )
             .child(ui::icon_button(
                 "sample-add",
                 tr("Add instance"),
@@ -233,7 +237,7 @@ mod tests {
             ));
         let controls = recorded();
         assert!(
-            controls.len() >= 11,
+            controls.len() >= 12,
             "each sample control records one: {controls:?}"
         );
         for (id, role) in [("sample-list", Role::List), ("sample-dialog", Role::Dialog)] {
@@ -242,6 +246,12 @@ mod tests {
                 "{id} records as {role:?}: {controls:?}"
             );
         }
+        assert!(
+            controls
+                .iter()
+                .any(|c| c.id == "sample-blocky-switch" && c.role == Role::Switch),
+            "sample-blocky-switch records as Switch: {controls:?}"
+        );
         for control in controls {
             assert!(
                 !control.name.trim().is_empty(),
